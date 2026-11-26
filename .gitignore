@@ -1,0 +1,12 @@
+backend/rebuyiq.db
+rebuyiq.db
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+dist/
+.vercel/
+.env
+.env.*
+!.env.example

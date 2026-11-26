@@ -1,0 +1,24 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    environment:
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8080}
+      DATABASE_PATH: ${DATABASE_PATH:-/data/rebuyiq.db}
+    ports:
+      - "8000:8000"
+    volumes:
+      - rebuyiq-data:/data
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: ${VITE_API_URL:-/api}
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
+
+volumes:
+  rebuyiq-data:
